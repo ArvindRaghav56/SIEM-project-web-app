@@ -1,0 +1,35 @@
+2026-08-27 16:11:55 - INFO - event_type=SUCCESSFUL_LOGIN timestamp=2026-08-27T10:41:55.350687 username=student1 source_ip=10.164.189.232
+2026-08-27 16:11:55 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:41:55.369033 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 16:12:01 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:01.877208 username=student1 source_ip=10.164.189.232 action=view_profile
+2026-08-27 16:12:08 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:08.899082 username=student1 source_ip=10.164.189.232 action=view_attendance
+2026-08-27 16:12:12 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:12.496287 username=student1 source_ip=10.164.189.232 action=view_marks
+2026-08-27 16:12:18 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:18.032004 username=student1 source_ip=10.164.189.232 action=view_courses
+2026-08-27 16:12:22 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:22.493822 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 16:12:23 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:23.827482 username=student1 source_ip=10.164.189.232 action=view_profile
+2026-08-27 16:12:25 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:25.665741 username=student1 source_ip=10.164.189.232 action=view_attendance
+2026-08-27 16:12:27 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:27.276587 username=student1 source_ip=10.164.189.232 action=view_marks
+2026-08-27 16:12:28 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:28.264595 username=student1 source_ip=10.164.189.232 action=view_courses
+2026-08-27 16:12:31 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:31.033979 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 16:12:46 - INFO - event_type=SUCCESSFUL_LOGIN timestamp=2026-08-27T10:42:46.095304 username=admin source_ip=10.164.189.232
+2026-08-27 16:12:46 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:46.114932 username=admin source_ip=10.164.189.232 action=view_admin_dashboard
+2026-08-27 16:12:49 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:49.431461 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 16:12:53 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:53.253298 username=admin source_ip=10.164.189.232 action=view_student_details_CS2026002
+2026-08-27 16:12:57 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:42:57.900907 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 16:13:00 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:43:00.234813 username=admin source_ip=10.164.189.232 action=view_student_details_CS2026003
+2026-08-27 16:13:04 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:43:04.209871 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 16:13:07 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:43:07.297956 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 16:13:08 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T10:43:08.225680 username=admin source_ip=10.164.189.232 action=view_admin_dashboard
+2026-08-27 17:27:20 - INFO - event_type=SUCCESSFUL_LOGIN timestamp=2026-08-27T11:57:20.717506 username=student1 source_ip=10.164.189.232
+2026-08-27 17:27:20 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:20.734498 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 17:27:47 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:47.610615 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 17:27:48 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:48.971138 username=student1 source_ip=10.164.189.232 action=view_profile
+2026-08-27 17:27:50 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:50.931050 username=student1 source_ip=10.164.189.232 action=view_attendance
+2026-08-27 17:27:53 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:53.088627 username=student1 source_ip=10.164.189.232 action=view_marks
+2026-08-27 17:27:54 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:54.368590 username=student1 source_ip=10.164.189.232 action=view_courses
+2026-08-27 17:27:56 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:57:56.828530 username=student1 source_ip=10.164.189.232 action=view_dashboard
+2026-08-27 17:28:33 - INFO - event_type=SUCCESSFUL_LOGIN timestamp=2026-08-27T11:58:33.335419 username=admin source_ip=10.164.189.232
+2026-08-27 17:28:33 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:58:33.352004 username=admin source_ip=10.164.189.232 action=view_admin_dashboard
+2026-08-27 17:28:36 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:58:36.227298 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 17:28:46 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:58:46.923537 username=admin source_ip=10.164.189.232 action=view_student_records
+2026-08-27 17:28:48 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:58:48.810288 username=admin source_ip=10.164.189.232 action=view_student_details_CS2026001
+2026-08-27 17:28:53 - INFO - event_type=USER_ACTIVITY timestamp=2026-08-27T11:58:53.379560 username=admin source_ip=10.164.189.232 action=view_student_details_CS2026002

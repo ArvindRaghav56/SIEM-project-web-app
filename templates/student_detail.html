@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details - Nexus University{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h2>Student Details</h2>
+    
+    {% if student %}
+        <div class="profile-card">
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Name:</td>
+                        <td>{{ student.name }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Student ID:</td>
+                        <td>{{ student.student_id }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Email:</td>
+                        <td>{{ student.email }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <h3>Academic Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Course:</td>
+                        <td>{{ student.course }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Semester:</td>
+                        <td>{{ student.semester }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <h3>Attendance</h3>
+                <table class="info-table">
+                    {% for subject, percentage in student.attendance.items() %}
+                        <tr>
+                            <td class="label">{{ subject }}:</td>
+                            <td>{{ percentage }}%</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <h3>Marks</h3>
+                <table class="info-table">
+                    {% for subject, marks in student.marks.items() %}
+                        <tr>
+                            <td class="label">{{ subject }}:</td>
+                            <td>{{ marks }}/100</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <a href="{{ url_for('admin_students') }}" class="btn-secondary">Back to Records</a>
+    {% else %}
+        <p class="error">Student not found.</p>
+    {% endif %}
+</div>
+{% endblock %}

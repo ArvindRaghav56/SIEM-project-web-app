@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Courses - Nexus University{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h2>Enrolled Courses</h2>
+    
+    {% if student and student.courses %}
+        <div class="courses-container">
+            {% for course in student.courses %}
+                <div class="course-card">
+                    <h4>{{ course }}</h4>
+                    <p>MSc Cyber Security</p>
+                    <small>Semester {{ student.semester }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="error">Course information not found.</p>
+    {% endif %}
+</div>
+{% endblock %}

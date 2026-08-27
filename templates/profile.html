@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Nexus University{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h2>Student Profile</h2>
+    
+    {% if student %}
+        <div class="profile-card">
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Name:</td>
+                        <td>{{ student.name }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Student ID:</td>
+                        <td>{{ student.student_id }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Email:</td>
+                        <td>{{ student.email }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <h3>Academic Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Course:</td>
+                        <td>{{ student.course }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Semester:</td>
+                        <td>{{ student.semester }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <p class="error">Student profile not found.</p>
+    {% endif %}
+</div>
+{% endblock %}

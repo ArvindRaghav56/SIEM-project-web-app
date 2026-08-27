@@ -1,0 +1,77 @@
+[
+    {
+        "student_id": "CS2026001",
+        "name": "Arjun Kumar",
+        "email": "arjun.kumar@nexus.edu",
+        "course": "MSc Cyber Security",
+        "semester": 1,
+        "attendance": {
+            "Cyber Security Fundamentals": 85,
+            "Network Security": 90,
+            "Cryptography": 78
+        },
+        "marks": {
+            "Network Security": 82,
+            "Programming": 88,
+            "Cryptography": 76,
+            "Digital Forensics": 91
+        },
+        "courses": [
+            "Network Security",
+            "Cyber Security Fundamentals",
+            "Cryptography",
+            "Programming",
+            "Digital Forensics"
+        ]
+    },
+    {
+        "student_id": "CS2026002",
+        "name": "Priya Singh",
+        "email": "priya.singh@nexus.edu",
+        "course": "MSc Cyber Security",
+        "semester": 1,
+        "attendance": {
+            "Cyber Security Fundamentals": 92,
+            "Network Security": 88,
+            "Cryptography": 95
+        },
+        "marks": {
+            "Network Security": 89,
+            "Programming": 92,
+            "Cryptography": 94,
+            "Digital Forensics": 87
+        },
+        "courses": [
+            "Network Security",
+            "Cyber Security Fundamentals",
+            "Cryptography",
+            "Programming",
+            "Digital Forensics"
+        ]
+    },
+    {
+        "student_id": "CS2026003",
+        "name": "Raj Patel",
+        "email": "raj.patel@nexus.edu",
+        "course": "MSc Cyber Security",
+        "semester": 1,
+        "attendance": {
+            "Cyber Security Fundamentals": 78,
+            "Network Security": 82,
+            "Cryptography": 80
+        },
+        "marks": {
+            "Network Security": 75,
+            "Programming": 78,
+            "Cryptography": 81,
+            "Digital Forensics": 79
+        },
+        "courses": [
+            "Network Security",
+            "Cyber Security Fundamentals",
+            "Cryptography",
+            "Programming",
+            "Digital Forensics"
+        ]
+    }
+]

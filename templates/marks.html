@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Marks - Nexus University{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h2>Academic Marks</h2>
+    
+    {% if student and student.marks %}
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject, marks in student.marks.items() %}
+                        <tr>
+                            <td>{{ subject }}</td>
+                            <td class="marks-cell">
+                                <span class="mark-value">{{ marks }}/100</span>
+                                {% if marks >= 80 %}
+                                    <span class="grade-badge grade-excellent">Excellent</span>
+                                {% elif marks >= 70 %}
+                                    <span class="grade-badge grade-good">Good</span>
+                                {% elif marks >= 60 %}
+                                    <span class="grade-badge grade-fair">Fair</span>
+                                {% else %}
+                                    <span class="grade-badge grade-poor">Needs Improvement</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="error">Marks records not found.</p>
+    {% endif %}
+</div>
+{% endblock %}

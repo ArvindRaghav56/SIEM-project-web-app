@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Nexus University{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h2>Nexus University</h2>
+        <h3>Student Portal Login</h3>
+        
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <div class="demo-credentials">
+            <h4>Demo Credentials:</h4>
+            <p><strong>Student:</strong> student1 / password123</p>
+            <p><strong>Admin:</strong> admin / admin123</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

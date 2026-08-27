@@ -1,0 +1,30 @@
+[
+    {
+        "username": "student1",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student",
+        "student_id": "CS2026001",
+        "full_name": "Arjun Kumar"
+    },
+    {
+        "username": "student2",
+        "password_hash": "pbkdf2:sha256:600000$YK82o6GfF1NEnvln$aca3825218a89df932f755ec2bff21a952d19dc4d759cde7f9b9e9457cf227a4",
+        "role": "student",
+        "student_id": "CS2026002",
+        "full_name": "Priya Singh"
+    },
+    {
+        "username": "student3",
+        "password_hash": "pbkdf2:sha256:600000$JsvfsGpezr7bNa0N$799818d504c77c250f6288a9c8a9bd91ba7669bf026b1b3051f36963ed326696",
+        "role": "student",
+        "student_id": "CS2026003",
+        "full_name": "Raj Patel"
+    },
+    {
+        "username": "admin",
+        "password_hash": "pbkdf2:sha256:600000$7nHt2ARQJqfqpx9E$b03d20671c8c8cb4af3c526b3756f688b5f7d12bc9310eb5825c1bcfb880b106",
+        "role": "admin",
+        "student_id": null,
+        "full_name": "Dr. Admin User"
+    }
+]

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Nexus University{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ full_name }}!</p>
+    
+    <div class="admin-stats">
+        <div class="stat-card">
+            <h3>{{ num_students }}</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+
+    <div class="admin-info">
+        <h3>About Nexus University College Portal</h3>
+        <p>
+            The Nexus University College Student Portal is a comprehensive platform designed to support 
+            student academic services, attendance tracking, and performance monitoring. 
+            This portal serves students of the MSc Cyber Security program and provides secure access to 
+            academic records and administrative features.
+        </p>
+    </div>
+
+    <div class="quick-links">
+        <h3>Admin Functions</h3>
+        <div class="links-grid">
+            <a href="{{ url_for('admin_students') }}" class="link-card">
+                <h4>Student Records</h4>
+                <p>View and manage all student records</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

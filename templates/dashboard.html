@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Nexus University{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Welcome, {{ full_name }}!</h2>
+    
+    <div class="student-info-card">
+        <h3>Your Information</h3>
+        {% if student %}
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Name:</label>
+                    <span>{{ student.name }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Student ID:</label>
+                    <span>{{ student.student_id }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span>{{ student.email }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Course:</label>
+                    <span>{{ student.course }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Semester:</label>
+                    <span>{{ student.semester }}</span>
+                </div>
+            </div>
+        {% else %}
+            <p>Student information not found.</p>
+        {% endif %}
+    </div>
+
+    <div class="quick-links">
+        <h3>Quick Links</h3>
+        <div class="links-grid">
+            <a href="{{ url_for('profile') }}" class="link-card">
+                <h4>Profile</h4>
+                <p>View your profile information</p>
+            </a>
+            <a href="{{ url_for('attendance') }}" class="link-card">
+                <h4>Attendance</h4>
+                <p>Check your attendance records</p>
+            </a>
+            <a href="{{ url_for('marks') }}" class="link-card">
+                <h4>Marks</h4>
+                <p>View your academic marks</p>
+            </a>
+            <a href="{{ url_for('courses') }}" class="link-card">
+                <h4>Courses</h4>
+                <p>View enrolled courses</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

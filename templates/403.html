@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - Nexus University{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-box">
+        <h2>403 - Access Denied</h2>
+        <p>You do not have permission to access this resource.</p>
+        <p>If you believe this is an error, please contact your administrator.</p>
+        <a href="{{ url_for('dashboard') if session.role == 'student' else url_for('admin_dashboard') }}" class="btn-primary">
+            Go to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
