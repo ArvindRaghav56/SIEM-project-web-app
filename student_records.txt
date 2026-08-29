@@ -1,0 +1,23 @@
+Nexus University Student Records
+================================================================
+
+Student ID: CS2026001
+Name: Arjun Kumar
+Course: MSc Cyber Security
+Semester: 1
+Email: arjun.kumar@nexus.edu
+
+Student ID: CS2026002
+Name: Priya Singh
+Course: MSc Cyber Security
+Semester: 1
+Email: priya.singh@nexus.edu
+
+Student ID: CS2026003
+Name: Raj Patel
+Course: MSc Cyber Security
+Semester: 1
+Email: raj.patel@nexus.edu
+
+================================================================
+Last Updated: 2026-08-27

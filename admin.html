@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Nexus University{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ full_name }}!</p>
+    
+    <div class="admin-stats dashboard-summary">
+        <div class="stat-card">
+            <h3>{{ num_students }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card"><h3>{{ num_courses }}</h3><p>Programmes</p></div>
+        <div class="stat-card"><h3>{{ num_notices }}</h3><p>Published Notices</p></div>
+    </div>
+
+    <div class="admin-info">
+        <h3>About Nexus University College Portal</h3>
+        <p>
+            The Nexus University College Student Portal is a comprehensive platform designed to support 
+            student academic services, attendance tracking, and performance monitoring. 
+            This portal serves students of the MSc Cyber Security program and provides secure access to 
+            academic records and administrative features.
+        </p>
+    </div>
+
+    <div class="quick-links">
+        <h3>Admin Functions</h3>
+        <div class="links-grid">
+            <a href="{{ url_for('admin_students') }}" class="link-card">
+                <h4>Student Records</h4>
+                <p>View and manage all student records</p>
+            </a>
+            <a href="{{ url_for('admin_notices') }}" class="link-card"><h4>Notice Board</h4><p>Create, edit and publish college announcements</p></a>
+        </div>
+    </div>
+
+    <section class="dashboard-notices"><div class="section-heading"><h3>Recent Notices</h3><a href="{{ url_for('admin_notices') }}">Manage notices →</a></div><div class="notice-grid compact-notices">{% for notice in recent_notices %}<article class="notice-card"><p class="notice-date">{{ notice.published_at[:10] }}</p><h4>{{ notice.title }}</h4><p>{{ notice.content }}</p></article>{% else %}<p>No notices have been published.</p>{% endfor %}</div></section>
+</div>
+{% endblock %}

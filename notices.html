@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Notices | Nexus University{% endblock %}
+{% block content %}<section class="content-container"><div class="page-heading"><div><p class="eyebrow">Campus updates</p><h2>Notice Board</h2><p>Important announcements from Nexus University.</p></div></div><div class="notice-list">{% for notice in notices %}<article class="notice-card"><p class="notice-date">{{ notice.published_at[:10] }} · {{ notice.author }}</p><h3>{{ notice.title }}</h3><p>{{ notice.content }}</p></article>{% else %}<p>No notices have been published yet.</p>{% endfor %}</div></section>{% endblock %}

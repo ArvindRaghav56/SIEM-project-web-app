@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Nexus University{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Welcome, {{ full_name }}!</h2>
+    
+    <div class="dashboard-summary student-summary">
+        <div class="stat-card"><h3>{{ attendance_average if attendance_average is not none else '—' }}{% if attendance_average is not none %}%{% endif %}</h3><p>Average Attendance</p></div>
+        <div class="stat-card"><h3>{{ marks_average if marks_average is not none else '—' }}{% if marks_average is not none %}%{% endif %}</h3><p>Average Marks</p></div>
+        <div class="stat-card"><h3>{{ student.courses|length if student else 0 }}</h3><p>Enrolled Subjects</p></div>
+    </div>
+
+    <div class="student-info-card">
+        <h3>Your Information</h3>
+        {% if student %}
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Name:</label>
+                    <span>{{ student.name }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Student ID:</label>
+                    <span>{{ student.student_id }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span>{{ student.email }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Course:</label>
+                    <span>{{ student.course }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Semester:</label>
+                    <span>{{ student.semester }}</span>
+                </div>
+            </div>
+        {% else %}
+            <p>Student information not found.</p>
+        {% endif %}
+    </div>
+
+    <section class="dashboard-notices">
+        <div class="section-heading"><div><p class="eyebrow">Stay informed</p><h3>Latest Announcements</h3></div><a href="{{ url_for('notices') }}">View all notices →</a></div>
+        <div class="notice-grid compact-notices">
+            {% for notice in notices %}
+                <article class="notice-card"><p class="notice-date">{{ notice.published_at[:10] }}</p><h4>{{ notice.title }}</h4><p>{{ notice.content }}</p></article>
+            {% else %}
+                <p>No announcements are available right now.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="quick-links">
+        <h3>Quick Links</h3>
+        <div class="links-grid">
+            <a href="{{ url_for('profile') }}" class="link-card">
+                <h4>Profile</h4>
+                <p>View your profile information</p>
+            </a>
+            <a href="{{ url_for('attendance') }}" class="link-card">
+                <h4>Attendance</h4>
+                <p>Check your attendance records</p>
+            </a>
+            <a href="{{ url_for('marks') }}" class="link-card">
+                <h4>Marks</h4>
+                <p>View your academic marks</p>
+            </a>
+            <a href="{{ url_for('courses') }}" class="link-card">
+                <h4>Courses</h4>
+                <p>View enrolled courses</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
