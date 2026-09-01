@@ -1,0 +1,30 @@
+[
+    {
+        "id": 4,
+        "title": "who was in paris??",
+        "content": "..",
+        "published_at": "2026-09-01T06:43:04.684228+00:00",
+        "author": "Dr. Admin User"
+    },
+    {
+        "id": 1,
+        "title": "Orientation Week: Welcome to Nexus University",
+        "content": "Orientation sessions for new students begin on 7 September at the Central Auditorium. Please bring your student ID card.",
+        "published_at": "2026-08-25T09:00:00+00:00",
+        "author": "Academic Office"
+    },
+    {
+        "id": 2,
+        "title": "Library Extended Hours",
+        "content": "The Knowledge Centre will remain open until 8:00 PM on weekdays during the assessment period.",
+        "published_at": "2026-08-22T10:30:00+00:00",
+        "author": "Library Services"
+    },
+    {
+        "id": 3,
+        "title": "Cyber Security Seminar Registration",
+        "content": "Registration is now open for the guest seminar on emerging security operations. Seats are limited.",
+        "published_at": "2026-08-18T08:15:00+00:00",
+        "author": "School of Computing"
+    }
+]

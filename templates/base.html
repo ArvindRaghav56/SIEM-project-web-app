@@ -10,28 +10,37 @@
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-brand">
-                <h1>Nexus University</h1>
-                <p>College Student Portal</p>
+                <a href="{{ url_for('index') }}" class="brand-link"><h1>Nexus University</h1><p>College Information System</p></a>
             </div>
             
-            {% if session.username %}
             <ul class="navbar-menu">
+            {% if session.username %}
                 {% if session.role == 'student' %}
                     <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
                     <li><a href="{{ url_for('profile') }}">Profile</a></li>
                     <li><a href="{{ url_for('attendance') }}">Attendance</a></li>
                     <li><a href="{{ url_for('marks') }}">Marks</a></li>
                     <li><a href="{{ url_for('courses') }}">Courses</a></li>
+                    <li><a href="{{ url_for('notices') }}">Notices</a></li>
                 {% elif session.role == 'admin' %}
                     <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
                     <li><a href="{{ url_for('admin_students') }}">Student Records</a></li>
+                    <li><a href="{{ url_for('admin_notices') }}">Notices</a></li>
                 {% endif %}
                 <li class="navbar-right">
                     <span>{{ session.full_name }}</span>
                     <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
                 </li>
             </ul>
+            {% else %}
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('index') }}#about">About</a></li>
+                <li><a href="{{ url_for('index') }}#departments">Departments</a></li>
+                <li><a href="{{ url_for('notices') }}">Notices</a></li>
+                <li><a href="{{ url_for('index') }}#contact">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="login-nav-btn">Login</a></li>
             {% endif %}
+            </ul>
         </div>
     </nav>
 

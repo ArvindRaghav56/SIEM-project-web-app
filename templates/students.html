@@ -4,7 +4,11 @@
 
 {% block content %}
 <div class="content-container">
-    <h2>Student Records</h2>
+    <div class="page-heading"><div><p class="eyebrow">Administration</p><h2>Student Records</h2><p>Search the existing student information system.</p></div></div>
+    <form method="GET" class="search-form" role="search">
+        <label for="q">Search students</label>
+        <div><input type="search" id="q" name="q" value="{{ query }}" placeholder="Name, student ID or email"><button type="submit" class="btn-primary">Search</button>{% if query %}<a href="{{ url_for('admin_students') }}" class="btn-secondary">Clear</a>{% endif %}</div>
+    </form>
     
     {% if students %}
         <div class="table-container">
@@ -36,7 +40,7 @@
             </table>
         </div>
     {% else %}
-        <p class="error">No student records found.</p>
+        <p class="error">No student records match your search.</p>
     {% endif %}
 </div>
 {% endblock %}

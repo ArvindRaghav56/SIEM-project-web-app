@@ -6,7 +6,8 @@
 <div class="login-container">
     <div class="login-box">
         <h2>Nexus University</h2>
-        <h3>Student Portal Login</h3>
+        <h3>College Information System</h3>
+        <p class="login-intro">Sign in with your student or administrator account.</p>
         
         <form method="POST" class="login-form">
             <div class="form-group">
@@ -27,6 +28,7 @@
             <p><strong>Student:</strong> student1 / password123</p>
             <p><strong>Admin:</strong> admin / admin123</p>
         </div>
+        <p class="login-back"><a href="{{ url_for('index') }}">← Return to home</a></p>
     </div>
 </div>
 {% endblock %}
