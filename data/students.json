@@ -1,77 +1,17 @@
 [
-    {
-        "student_id": "CS2026001",
-        "name": "Arjun Kumar",
-        "email": "arjun.kumar@nexus.edu",
-        "course": "MSc Cyber Security",
-        "semester": 1,
-        "attendance": {
-            "Cyber Security Fundamentals": 85,
-            "Network Security": 90,
-            "Cryptography": 78
-        },
-        "marks": {
-            "Network Security": 82,
-            "Programming": 88,
-            "Cryptography": 76,
-            "Digital Forensics": 91
-        },
-        "courses": [
-            "Network Security",
-            "Cyber Security Fundamentals",
-            "Cryptography",
-            "Programming",
-            "Digital Forensics"
-        ]
-    },
-    {
-        "student_id": "CS2026002",
-        "name": "Priya Singh",
-        "email": "priya.singh@nexus.edu",
-        "course": "MSc Cyber Security",
-        "semester": 1,
-        "attendance": {
-            "Cyber Security Fundamentals": 92,
-            "Network Security": 88,
-            "Cryptography": 95
-        },
-        "marks": {
-            "Network Security": 89,
-            "Programming": 92,
-            "Cryptography": 94,
-            "Digital Forensics": 87
-        },
-        "courses": [
-            "Network Security",
-            "Cyber Security Fundamentals",
-            "Cryptography",
-            "Programming",
-            "Digital Forensics"
-        ]
-    },
-    {
-        "student_id": "CS2026003",
-        "name": "Raj Patel",
-        "email": "raj.patel@nexus.edu",
-        "course": "MSc Cyber Security",
-        "semester": 1,
-        "attendance": {
-            "Cyber Security Fundamentals": 78,
-            "Network Security": 82,
-            "Cryptography": 80
-        },
-        "marks": {
-            "Network Security": 75,
-            "Programming": 78,
-            "Cryptography": 81,
-            "Digital Forensics": 79
-        },
-        "courses": [
-            "Network Security",
-            "Cyber Security Fundamentals",
-            "Cryptography",
-            "Programming",
-            "Digital Forensics"
-        ]
-    }
+  {"student_id":"CS2026001","name":"Arjun Kumar","email":"arjun.kumar@nexus.edu","course":"MSc Cyber Security","semester":1,"date_of_birth":"2003-04-18","phone":"+91 98765 10001","address":"Indiranagar, Bengaluru, Karnataka","blood_group":"B+","guardian_name":"Suresh Kumar","guardian_phone":"+91 98765 20001","admission_year":2026,"status":"Active","attendance":{"Cyber Security Fundamentals":85,"Network Security":90,"Cryptography":78},"marks":{"Network Security":82,"Programming":88,"Cryptography":76,"Digital Forensics":91},"courses":["Network Security","Cyber Security Fundamentals","Cryptography","Programming","Digital Forensics"]},
+  {"student_id":"CS2026002","name":"Priya Singh","email":"priya.singh@nexus.edu","course":"MSc Cyber Security","semester":1,"date_of_birth":"2002-11-09","phone":"+91 98765 10002","address":"Whitefield, Bengaluru, Karnataka","blood_group":"O+","guardian_name":"Rakesh Singh","guardian_phone":"+91 98765 20002","admission_year":2026,"status":"Active","attendance":{"Cyber Security Fundamentals":92,"Network Security":88,"Cryptography":95},"marks":{"Network Security":89,"Programming":92,"Cryptography":94,"Digital Forensics":87},"courses":["Network Security","Cyber Security Fundamentals","Cryptography","Programming","Digital Forensics"]},
+  {"student_id":"CS2026003","name":"Raj Patel","email":"raj.patel@nexus.edu","course":"MSc Cyber Security","semester":1,"date_of_birth":"2003-07-25","phone":"+91 98765 10003","address":"HSR Layout, Bengaluru, Karnataka","blood_group":"A+","guardian_name":"Mahesh Patel","guardian_phone":"+91 98765 20003","admission_year":2026,"status":"Active","attendance":{"Cyber Security Fundamentals":78,"Network Security":82,"Cryptography":80},"marks":{"Network Security":75,"Programming":78,"Cryptography":81,"Digital Forensics":79},"courses":["Network Security","Cyber Security Fundamentals","Cryptography","Programming","Digital Forensics"]},
+  {"student_id":"CS2026004","name":"Ananya Iyer","email":"ananya.iyer@nexus.edu","course":"MSc Cyber Security","semester":1,"date_of_birth":"2003-01-12","phone":"+91 98765 10004","address":"Jayanagar, Bengaluru, Karnataka","blood_group":"AB+","guardian_name":"Lakshmi Iyer","guardian_phone":"+91 98765 20004","admission_year":2026,"status":"Active","attendance":{"Cyber Security Fundamentals":94,"Network Security":91,"Cryptography":89},"marks":{"Network Security":93,"Programming":90,"Cryptography":88,"Digital Forensics":94},"courses":["Network Security","Cyber Security Fundamentals","Cryptography","Programming","Digital Forensics"]},
+  {"student_id":"CS2026005","name":"Rohan Mehta","email":"rohan.mehta@nexus.edu","course":"MSc Data Science","semester":1,"date_of_birth":"2002-08-30","phone":"+91 98765 10005","address":"Koramangala, Bengaluru, Karnataka","blood_group":"O-","guardian_name":"Neelam Mehta","guardian_phone":"+91 98765 20005","admission_year":2026,"status":"Active","attendance":{"Python for Data Science":88,"Statistics":84,"Machine Learning":86},"marks":{"Python for Data Science":85,"Statistics":80,"Machine Learning":87,"Data Visualisation":90},"courses":["Python for Data Science","Statistics","Machine Learning","Data Visualisation"]},
+  {"student_id":"CS2026006","name":"Kavya Nair","email":"kavya.nair@nexus.edu","course":"MSc Data Science","semester":1,"date_of_birth":"2003-03-06","phone":"+91 98765 10006","address":"Malleshwaram, Bengaluru, Karnataka","blood_group":"A-","guardian_name":"Sanjay Nair","guardian_phone":"+91 98765 20006","admission_year":2026,"status":"Active","attendance":{"Python for Data Science":96,"Statistics":90,"Machine Learning":93},"marks":{"Python for Data Science":94,"Statistics":91,"Machine Learning":92,"Data Visualisation":95},"courses":["Python for Data Science","Statistics","Machine Learning","Data Visualisation"]},
+  {"student_id":"CS2026007","name":"Vikram Shah","email":"vikram.shah@nexus.edu","course":"MSc Data Science","semester":1,"date_of_birth":"2002-12-17","phone":"+91 98765 10007","address":"Bellandur, Bengaluru, Karnataka","blood_group":"B+","guardian_name":"Kiran Shah","guardian_phone":"+91 98765 20007","admission_year":2026,"status":"Active","attendance":{"Python for Data Science":81,"Statistics":85,"Machine Learning":79},"marks":{"Python for Data Science":77,"Statistics":82,"Machine Learning":79,"Data Visualisation":84},"courses":["Python for Data Science","Statistics","Machine Learning","Data Visualisation"]},
+  {"student_id":"CS2026008","name":"Meera Joshi","email":"meera.joshi@nexus.edu","course":"MBA Technology Management","semester":1,"date_of_birth":"2001-06-21","phone":"+91 98765 10008","address":"Banashankari, Bengaluru, Karnataka","blood_group":"O+","guardian_name":"Anil Joshi","guardian_phone":"+91 98765 20008","admission_year":2026,"status":"Active","attendance":{"Management Principles":89,"Technology Strategy":92,"Business Analytics":87},"marks":{"Management Principles":88,"Technology Strategy":91,"Business Analytics":86,"Financial Management":84},"courses":["Management Principles","Technology Strategy","Business Analytics","Financial Management"]},
+  {"student_id":"CS2026009","name":"Aditya Rao","email":"aditya.rao@nexus.edu","course":"MBA Technology Management","semester":1,"date_of_birth":"2002-09-14","phone":"+91 98765 10009","address":"Electronic City, Bengaluru, Karnataka","blood_group":"AB-","guardian_name":"Sunita Rao","guardian_phone":"+91 98765 20009","admission_year":2026,"status":"Active","attendance":{"Management Principles":83,"Technology Strategy":80,"Business Analytics":85},"marks":{"Management Principles":81,"Technology Strategy":78,"Business Analytics":84,"Financial Management":82},"courses":["Management Principles","Technology Strategy","Business Analytics","Financial Management"]},
+  {"student_id":"CS2026010","name":"Ishita Kapoor","email":"ishita.kapoor@nexus.edu","course":"MBA Technology Management","semester":1,"date_of_birth":"2002-02-28","phone":"+91 98765 10010","address":"Hebbal, Bengaluru, Karnataka","blood_group":"A+","guardian_name":"Vivek Kapoor","guardian_phone":"+91 98765 20010","admission_year":2026,"status":"Active","attendance":{"Management Principles":95,"Technology Strategy":89,"Business Analytics":91},"marks":{"Management Principles":92,"Technology Strategy":88,"Business Analytics":93,"Financial Management":90},"courses":["Management Principles","Technology Strategy","Business Analytics","Financial Management"]},
+  {"student_id":"CS2026011","name":"Nikhil Verma","email":"nikhil.verma@nexus.edu","course":"BTech Software Engineering","semester":3,"date_of_birth":"2004-10-02","phone":"+91 98765 10011","address":"Marathahalli, Bengaluru, Karnataka","blood_group":"B-","guardian_name":"Amit Verma","guardian_phone":"+91 98765 20011","admission_year":2025,"status":"Active","attendance":{"Data Structures":87,"Web Engineering":90,"Database Systems":84},"marks":{"Data Structures":85,"Web Engineering":91,"Database Systems":82,"Operating Systems":86},"courses":["Data Structures","Web Engineering","Database Systems","Operating Systems"]},
+  {"student_id":"CS2026012","name":"Sana Khan","email":"sana.khan@nexus.edu","course":"BTech Software Engineering","semester":3,"date_of_birth":"2004-05-19","phone":"+91 98765 10012","address":"Yelahanka, Bengaluru, Karnataka","blood_group":"O+","guardian_name":"Farah Khan","guardian_phone":"+91 98765 20012","admission_year":2025,"status":"Active","attendance":{"Data Structures":93,"Web Engineering":88,"Database Systems":91},"marks":{"Data Structures":90,"Web Engineering":87,"Database Systems":92,"Operating Systems":89},"courses":["Data Structures","Web Engineering","Database Systems","Operating Systems"]},
+  {"student_id":"CS2026013","name":"Dev Malhotra","email":"dev.malhotra@nexus.edu","course":"BTech Software Engineering","semester":3,"date_of_birth":"2004-01-08","phone":"+91 98765 10013","address":"Rajajinagar, Bengaluru, Karnataka","blood_group":"A+","guardian_name":"Pankaj Malhotra","guardian_phone":"+91 98765 20013","admission_year":2025,"status":"Active","attendance":{"Data Structures":79,"Web Engineering":83,"Database Systems":80},"marks":{"Data Structures":78,"Web Engineering":81,"Database Systems":80,"Operating Systems":77},"courses":["Data Structures","Web Engineering","Database Systems","Operating Systems"]},
+  {"student_id":"CS2026014","name":"Pooja Reddy","email":"pooja.reddy@nexus.edu","course":"BSc Digital Forensics","semester":3,"date_of_birth":"2004-07-11","phone":"+91 98765 10014","address":"JP Nagar, Bengaluru, Karnataka","blood_group":"B+","guardian_name":"Ramesh Reddy","guardian_phone":"+91 98765 20014","admission_year":2025,"status":"Active","attendance":{"Forensic Science":90,"Incident Response":87,"Legal Studies":92},"marks":{"Forensic Science":89,"Incident Response":86,"Legal Studies":93,"Malware Analysis":88},"courses":["Forensic Science","Incident Response","Legal Studies","Malware Analysis"]},
+  {"student_id":"CS2026015","name":"Aarav Banerjee","email":"aarav.banerjee@nexus.edu","course":"BSc Digital Forensics","semester":3,"date_of_birth":"2004-04-04","phone":"+91 98765 10015","address":"Sarjapur, Bengaluru, Karnataka","blood_group":"O-","guardian_name":"Maya Banerjee","guardian_phone":"+91 98765 20015","admission_year":2025,"status":"Active","attendance":{"Forensic Science":84,"Incident Response":86,"Legal Studies":82},"marks":{"Forensic Science":83,"Incident Response":85,"Legal Studies":80,"Malware Analysis":84},"courses":["Forensic Science","Incident Response","Legal Studies","Malware Analysis"]}
 ]

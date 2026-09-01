@@ -8,7 +8,7 @@ import os
 import json
 import logging
 import logging.handlers
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
 
@@ -33,6 +33,7 @@ DATA_DIR = BASE_DIR / 'data'
 LOGS_DIR = BASE_DIR / 'logs'
 USERS_FILE = DATA_DIR / 'users.json'
 STUDENTS_FILE = DATA_DIR / 'students.json'
+NOTICES_FILE = DATA_DIR / 'notices.json'
 
 # Ensure directories exist
 DATA_DIR.mkdir(exist_ok=True)
@@ -109,6 +110,18 @@ def initialize_demo_users():
             'student_id': 'CS2026003',
             'full_name': 'Raj Patel'
         },
+        {'username': 'student4', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026004', 'full_name': 'Ananya Iyer'},
+        {'username': 'student5', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026005', 'full_name': 'Rohan Mehta'},
+        {'username': 'student6', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026006', 'full_name': 'Kavya Nair'},
+        {'username': 'student7', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026007', 'full_name': 'Vikram Shah'},
+        {'username': 'student8', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026008', 'full_name': 'Meera Joshi'},
+        {'username': 'student9', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026009', 'full_name': 'Aditya Rao'},
+        {'username': 'student10', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026010', 'full_name': 'Ishita Kapoor'},
+        {'username': 'student11', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026011', 'full_name': 'Nikhil Verma'},
+        {'username': 'student12', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026012', 'full_name': 'Sana Khan'},
+        {'username': 'student13', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026013', 'full_name': 'Dev Malhotra'},
+        {'username': 'student14', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026014', 'full_name': 'Pooja Reddy'},
+        {'username': 'student15', 'password': 'password123', 'role': 'student', 'student_id': 'CS2026015', 'full_name': 'Aarav Banerjee'},
         {
             'username': 'admin',
             'password': 'admin123',
@@ -170,6 +183,55 @@ def get_student_by_id(student_id):
             return student
     return None
 
+def initialize_notices():
+    """Create a small set of realistic notices on first run."""
+    if NOTICES_FILE.exists():
+        return
+
+    notices = [
+        {
+            'id': 1,
+            'title': 'Orientation Week: Welcome to Nexus University',
+            'content': 'Orientation sessions for new students begin on 7 September at the Central Auditorium. Please bring your student ID card.',
+            'published_at': '2026-08-25T09:00:00+00:00',
+            'author': 'Academic Office'
+        },
+        {
+            'id': 2,
+            'title': 'Library Extended Hours',
+            'content': 'The Knowledge Centre will remain open until 8:00 PM on weekdays during the assessment period.',
+            'published_at': '2026-08-22T10:30:00+00:00',
+            'author': 'Library Services'
+        },
+        {
+            'id': 3,
+            'title': 'Cyber Security Seminar Registration',
+            'content': 'Registration is now open for the guest seminar on emerging security operations. Seats are limited.',
+            'published_at': '2026-08-18T08:15:00+00:00',
+            'author': 'School of Computing'
+        }
+    ]
+    save_notices(notices)
+
+def load_notices():
+    """Load notices newest first."""
+    if not NOTICES_FILE.exists():
+        return []
+    with open(NOTICES_FILE, 'r') as f:
+        notices = json.load(f)
+    return sorted(notices, key=lambda notice: notice.get('published_at', ''), reverse=True)
+
+def save_notices(notices):
+    """Persist notices in the existing JSON data layer."""
+    with open(NOTICES_FILE, 'w') as f:
+        json.dump(notices, f, indent=4)
+
+def get_notice_by_id(notice_id):
+    for notice in load_notices():
+        if notice['id'] == notice_id:
+            return notice
+    return None
+
 # ============================================================================
 # DECORATORS FOR AUTHENTICATION AND AUTHORIZATION
 # ============================================================================
@@ -219,19 +281,35 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+def student_required(f):
+    """Require an authenticated student for student-only views."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'username' not in session:
+            log_security_event('UNAUTHORIZED_ACCESS', username='unknown', source_ip=request.remote_addr,
+                               path=request.path, reason='not_authenticated')
+            flash('Please log in first.', 'warning')
+            return redirect(url_for('login'))
+        if session.get('role') != 'student':
+            log_security_event('UNAUTHORIZED_ACCESS', username=session.get('username'), source_ip=request.remote_addr,
+                               path=request.path, reason='student_area_required')
+            return render_template('403.html'), 403
+        return f(*args, **kwargs)
+    return decorated_function
+
 # ============================================================================
 # ROUTES
 # ============================================================================
 
 @app.route('/')
 def index():
-    """Root route - redirect to login or dashboard"""
+    """Public college home page and entry point."""
     if 'username' in session:
         if session.get('role') == 'admin':
             return redirect(url_for('admin_dashboard'))
         else:
             return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
+    return render_template('home.html', notices=load_notices()[:3])
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -286,10 +364,10 @@ def logout():
     username = session.get('username', 'unknown')
     session.clear()
     flash('You have been logged out.', 'info')
-    return redirect(url_for('login'))
+    return redirect(url_for('index'))
 
 @app.route('/dashboard')
-@login_required
+@student_required
 def dashboard():
     """Student dashboard"""
     username = session.get('username')
@@ -305,15 +383,21 @@ def dashboard():
     
     student = get_student_by_id(student_id)
     
+    notices = load_notices()[:3]
+    attendance_values = list(student.get('attendance', {}).values()) if student else []
+    marks_values = list(student.get('marks', {}).values()) if student else []
     return render_template(
         'dashboard.html',
         username=username,
         student=student,
-        full_name=session.get('full_name')
+        full_name=session.get('full_name'),
+        notices=notices,
+        attendance_average=round(sum(attendance_values) / len(attendance_values)) if attendance_values else None,
+        marks_average=round(sum(marks_values) / len(marks_values)) if marks_values else None
     )
 
 @app.route('/profile')
-@login_required
+@student_required
 def profile():
     """Student profile page"""
     username = session.get('username')
@@ -331,7 +415,7 @@ def profile():
     return render_template('profile.html', student=student)
 
 @app.route('/attendance')
-@login_required
+@student_required
 def attendance():
     """Student attendance page"""
     username = session.get('username')
@@ -349,7 +433,7 @@ def attendance():
     return render_template('attendance.html', student=student)
 
 @app.route('/marks')
-@login_required
+@student_required
 def marks():
     """Student marks page"""
     username = session.get('username')
@@ -367,7 +451,7 @@ def marks():
     return render_template('marks.html', student=student)
 
 @app.route('/courses')
-@login_required
+@student_required
 def courses():
     """Student courses page"""
     username = session.get('username')
@@ -398,12 +482,16 @@ def admin_dashboard():
     )
     
     students = load_students()
-    num_students = len(students)
+    notices = load_notices()
+    courses = {student.get('course') for student in students if student.get('course')}
     
     return render_template(
         'admin.html',
-        num_students=num_students,
-        full_name=session.get('full_name')
+        num_students=len(students),
+        num_courses=len(courses),
+        num_notices=len(notices),
+        full_name=session.get('full_name'),
+        recent_notices=notices[:3]
     )
 
 @app.route('/admin/students')
@@ -420,8 +508,14 @@ def admin_students():
     )
     
     students = load_students()
+    query = request.args.get('q', '').strip()
+    if query:
+        query_lower = query.lower()
+        students = [student for student in students if query_lower in student.get('name', '').lower()
+                    or query_lower in student.get('student_id', '').lower()
+                    or query_lower in student.get('email', '').lower()]
     
-    return render_template('students.html', students=students)
+    return render_template('students.html', students=students, query=query)
 
 @app.route('/admin/students/<student_id>')
 @admin_required
@@ -442,6 +536,79 @@ def admin_student_detail(student_id):
         return render_template('404.html'), 404
     
     return render_template('student_detail.html', student=student)
+
+@app.route('/notices')
+def notices():
+    """Public notice board for visitors and students."""
+    return render_template('notices.html', notices=load_notices())
+
+@app.route('/admin/notices')
+@admin_required
+def admin_notices():
+    """Admin notice management overview."""
+    return render_template('admin_notices.html', notices=load_notices())
+
+@app.route('/admin/notices/new', methods=['GET', 'POST'])
+@admin_required
+def create_notice():
+    """Create a college announcement."""
+    if request.method == 'POST':
+        title = request.form.get('title', '').strip()
+        content = request.form.get('content', '').strip()
+        if not title or not content:
+            flash('A notice title and message are required.', 'danger')
+            return render_template('notice_form.html', notice=None)
+        notices = load_notices()
+        new_id = max((notice['id'] for notice in notices), default=0) + 1
+        notices.append({'id': new_id, 'title': title, 'content': content,
+                        'published_at': datetime.now(timezone.utc).isoformat(),
+                        'author': session.get('full_name', session.get('username'))})
+        save_notices(notices)
+        log_security_event('USER_ACTIVITY', username=session.get('username'), source_ip=request.remote_addr,
+                           action=f'create_notice_{new_id}')
+        flash('Notice published successfully.', 'success')
+        return redirect(url_for('admin_notices'))
+    return render_template('notice_form.html', notice=None)
+
+@app.route('/admin/notices/<int:notice_id>/edit', methods=['GET', 'POST'])
+@admin_required
+def edit_notice(notice_id):
+    """Edit an existing college announcement."""
+    notice = get_notice_by_id(notice_id)
+    if not notice:
+        return render_template('404.html'), 404
+    if request.method == 'POST':
+        title = request.form.get('title', '').strip()
+        content = request.form.get('content', '').strip()
+        if not title or not content:
+            flash('A notice title and message are required.', 'danger')
+            return render_template('notice_form.html', notice=notice)
+        notices = load_notices()
+        for item in notices:
+            if item['id'] == notice_id:
+                item.update({'title': title, 'content': content,
+                             'published_at': datetime.now(timezone.utc).isoformat(),
+                             'author': session.get('full_name', session.get('username'))})
+                break
+        save_notices(notices)
+        log_security_event('USER_ACTIVITY', username=session.get('username'), source_ip=request.remote_addr,
+                           action=f'edit_notice_{notice_id}')
+        flash('Notice updated successfully.', 'success')
+        return redirect(url_for('admin_notices'))
+    return render_template('notice_form.html', notice=notice)
+
+@app.route('/admin/notices/<int:notice_id>/delete', methods=['POST'])
+@admin_required
+def delete_notice(notice_id):
+    """Delete a college announcement."""
+    notices = load_notices()
+    if not any(notice['id'] == notice_id for notice in notices):
+        return render_template('404.html'), 404
+    save_notices([notice for notice in notices if notice['id'] != notice_id])
+    log_security_event('USER_ACTIVITY', username=session.get('username'), source_ip=request.remote_addr,
+                       action=f'delete_notice_{notice_id}')
+    flash('Notice deleted successfully.', 'success')
+    return redirect(url_for('admin_notices'))
 
 @app.route('/health')
 def health():
@@ -495,6 +662,7 @@ def run_app():
     """Initialize and run the Flask application"""
     # Initialize demo users on first run
     initialize_demo_users()
+    initialize_notices()
     
     # Get configuration from environment
     host = os.getenv('FLASK_HOST', '0.0.0.0')

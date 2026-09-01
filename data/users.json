@@ -21,6 +21,66 @@
         "full_name": "Raj Patel"
     },
     {
+        "username": "student4",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026004", "full_name": "Ananya Iyer"
+    },
+    {
+        "username": "student5",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026005", "full_name": "Rohan Mehta"
+    },
+    {
+        "username": "student6",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026006", "full_name": "Kavya Nair"
+    },
+    {
+        "username": "student7",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026007", "full_name": "Vikram Shah"
+    },
+    {
+        "username": "student8",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026008", "full_name": "Meera Joshi"
+    },
+    {
+        "username": "student9",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026009", "full_name": "Aditya Rao"
+    },
+    {
+        "username": "student10",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026010", "full_name": "Ishita Kapoor"
+    },
+    {
+        "username": "student11",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026011", "full_name": "Nikhil Verma"
+    },
+    {
+        "username": "student12",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026012", "full_name": "Sana Khan"
+    },
+    {
+        "username": "student13",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026013", "full_name": "Dev Malhotra"
+    },
+    {
+        "username": "student14",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026014", "full_name": "Pooja Reddy"
+    },
+    {
+        "username": "student15",
+        "password_hash": "pbkdf2:sha256:600000$niW2ApMZhJGKzIdn$65b54ee0088db8b3110a6eaab7c1b87227c8951b20f426f545778ca9c9d407f7",
+        "role": "student", "student_id": "CS2026015", "full_name": "Aarav Banerjee"
+    },
+    {
         "username": "admin",
         "password_hash": "pbkdf2:sha256:600000$7nHt2ARQJqfqpx9E$b03d20671c8c8cb4af3c526b3756f688b5f7d12bc9310eb5825c1bcfb880b106",
         "role": "admin",
